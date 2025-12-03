@@ -1,0 +1,109 @@
+import React, { useMemo } from 'react';
+// We'll use lucide-react for some icons as dynamic placeholders for the logos
+import { BarChart, Compass, Server, Zap, Database } from 'lucide-react';
+
+// --- Data for the Continuous Scroll Carousel ---
+const originalLogos = [
+  { name: 'Analytics Pro', icon: BarChart, color: 'text-sky-500' },
+  { name: 'Travel Core', icon: Compass, color: 'text-orange-500' },
+  { name: 'ServerFarm', icon: Server, color: 'text-gray-700' },
+  { name: 'Energy Co.', icon: Zap, color: 'text-yellow-500' },
+  { name: 'DB Solutions', icon: Database, color: 'text-indigo-500' },
+];
+
+// Duplicate the set for the seamless, infinite loop effect
+const allLogos = [...originalLogos, ...originalLogos];
+
+// Define the calculated width for the slider track (same logic as in the HTML CSS)
+// Each item is 200px wide + 30px margin-right = 230px
+const totalTrackWidth = `${allLogos.length * 230}px`; // 10 logos * 230px = 2300px
+
+export default function App() {
+  
+  // Custom CSS for the keyframe animation
+  const animationStyles = `
+    /* Define the keyframe animation for continuous, seamless sliding */
+    @keyframes slide {
+      /* Start position */
+      0% {
+        transform: translateX(0);
+      }
+      /* End position: Move exactly half the container's width (which holds two sets of logos) */
+      100% {
+        transform: translateX(-50%); 
+      }
+    }
+
+    /* Apply the animation to the track */
+    .slider-track-animate {
+      animation: slide 25s linear infinite; /* 25 seconds for one full loop */
+      width: ${totalTrackWidth}; /* Set the calculated width dynamically */
+    }
+
+    /* Pause animation on hover */
+    .slider-track-animate:hover {
+        animation-play-state: paused;
+    }
+
+    /* Apply styles to icons for consistency with the image size */
+    .logo-item-icon {
+      width: 100px; /* Equivalent to the original 200px image width */
+      height: 100px; 
+      padding: 20px;
+      margin-right: 30px;
+      object-fit: contain;
+      filter: grayscale(100%);
+      transition: filter 0.3s;
+    }
+    
+    .logo-item-icon:hover {
+      filter: grayscale(0%);
+    }
+  `;
+  
+  // Render the logo items
+  const logoItems = useMemo(() => (
+    allLogos.map((logo, index) => {
+      const IconComponent = logo.icon;
+      return (
+        <div 
+          key={index} 
+          className="flex-shrink-0 flex items-center justify-center bg-transparent"
+        >
+          {/* Using a Lucide icon as a high-quality, scalable replacement for a static image URL */}
+          <IconComponent 
+            className={`logo-item-icon ${logo.color}`} 
+            style={{ width: '200px' }} // Override class width for exact match with original 200px width
+            alt={logo.name} 
+          />
+        </div>
+      );
+    })
+  ), []);
+
+
+  return (
+    <div className="min-h-screen bg-gray-100 flex justify-center items-center p-8 font-sans">
+      
+      {/* Inject the custom CSS animation */}
+      <style>{animationStyles}</style>
+
+      <div className="w-full max-w-6xl">
+        <h1 className="text-3xl font-bold text-gray-800 text-center mb-8">
+          Trusted Partners (Continuous Scroll)
+        </h1>
+        
+        {/* Container hides overflow and applies styling */}
+        <div className="slider-container w-full overflow-hidden bg-white border border-gray-200 p-5 rounded-xl shadow-lg">
+          <div className="flex slider-track-animate">
+            {logoItems}
+          </div>
+        </div>
+        
+        <p className="mt-4 text-center text-sm text-gray-600">
+          This slider uses pure CSS keyframe animation for a smooth, continuous loop. It pauses when you hover over it.
+        </p>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Continuous Logo Slider</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  /* Define the keyframe animation for continuous, seamless sliding */
+  @keyframes slide {
+    /* Start position */
+    0% {
+      transform: translateX(0);
+    }
+    /* End position: Move exactly half the container's width (which holds two sets of logos) */
+    100% {
+      transform: translateX(-50%); 
+    }
+  }
+
+  /* Container hides overflow and sets up context for animation */
+  .slider-container {
+    width: 100%;
+    overflow: hidden;
+    background: #f8fafc; /* Tailwind gray-50 */
+    border: 1px solid #e2e8f0; /* Tailwind gray-200 */
+    padding: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+
+  /* The track holds the duplicated logos and handles the animation */
+  .slider-track {
+    display: flex;
+    /* 10 logos (5 original + 5 duplicated)
+      Each logo: 200px width + 30px margin-right = 230px
+      Total width: 10 * 230px = 2300px (or 200% of the visible container width)
+    */
+    width: 2300px;
+    animation: slide 25s linear infinite; /* Increased duration for smoother look */
+  }
+
+  /* Pause animation on hover */
+  .slider-track:hover {
+      animation-play-state: paused;
+  }
+
+  .slider-track img {
+    width: 200px;
+    height: 100px; /* Added height for placeholders */
+    margin-right: 30px;
+    object-fit: contain;
+    filter: grayscale(100%); /* Optional: Make logos grayscale */
+    transition: filter 0.3s;
+  }
+  
+  .slider-track img:hover {
+    filter: grayscale(0%); /* Optional: Colorize on hover */
+  }
+</style>
+</head>
+<body class="bg-gray-100 flex justify-center items-center min-h-screen p-8">
+
+<div class="w-full max-w-6xl">
+    <h1 class="text-3xl font-bold text-gray-800 text-center mb-8">Trusted Partners (Continuous Scroll)</h1>
+    <div class="slider-container">
+      <div class="slider-track">
+        <!-- Original set of 5 logos -->
+        <img src="https://placehold.co/200x100/38bdf8/ffffff?text=Logo+1" alt="Logo 1">
+        <img src="https://placehold.co/200x100/f59e0b/ffffff?text=Logo+2" alt="Logo 2">
+        <img src="https://placehold.co/200x100/10b981/ffffff?text=Logo+3" alt="Logo 3">
+        <img src="https://placehold.co/200x100/6366f1/ffffff?text=Logo+4" alt="Logo 4">
+        <img src="https://placehold.co/200x100/ef4444/ffffff?text=Logo+5" alt="Logo 5">
+
+        <!-- Duplicated set of 5 logos (required for seamless loop) -->
+        <img src="https://placehold.co/200x100/38bdf8/ffffff?text=Logo+1" alt="Logo 6">
+        <img src="https://placehold.co/200x100/f59e0b/ffffff?text=Logo+2" alt="Logo 7">
+        <img src="https://placehold.co/200x100/10b981/ffffff?text=Logo+3" alt="Logo 8">
+        <img src="https://placehold.co/200x100/6366f1/ffffff?text=Logo+4" alt="Logo 9">
+        <img src="https://placehold.co/200x100/ef4444/ffffff?text=Logo+5" alt="Logo 10">
+      </div>
+    </div>
+    <p class="mt-4 text-center text-sm text-gray-600">The slider pauses when you hover over it.</p>
+</div>
+
+</body>
+</html>
